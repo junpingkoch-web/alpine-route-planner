@@ -241,7 +241,16 @@
     return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
   }
 
-  let currentLang = localStorage.getItem(LANG_KEY) || (function () { var n = (navigator.language || "en").toLowerCase(); return n.indexOf("zh") === 0 ? "zh" : n.indexOf("de") === 0 ? "de" : "en"; })();
+  let currentLang = "en";
+  try {
+    const saved = localStorage.getItem("siteLang") || localStorage.getItem(LANG_KEY);
+    if (saved && i18n[saved]) {
+      currentLang = saved;
+    } else {
+      const n = (navigator.language || "en").toLowerCase();
+      currentLang = n.indexOf("zh") === 0 ? "zh" : n.indexOf("de") === 0 ? "de" : "en";
+    }
+  } catch (e) {}
 
   function t(key) {
     return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key;
@@ -358,7 +367,10 @@
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentLang = btn.getAttribute("data-lang");
-      localStorage.setItem(LANG_KEY, currentLang);
+      try {
+        localStorage.setItem("siteLang", currentLang);
+        localStorage.setItem(LANG_KEY, currentLang);
+      } catch (e) {}
       applyLang();
       if (!results.hidden) renderAll();
     });
@@ -763,6 +775,25 @@
   customInput.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeSuggestions();
   });
+
+  const themeToggle = document.getElementById("theme-toggle");
+  function syncThemePressed() {
+    if (!themeToggle) return;
+    const explicit = document.documentElement.getAttribute("data-theme");
+    const isDark = explicit ? explicit === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+  }
+  if (themeToggle) {
+    syncThemePressed();
+    themeToggle.addEventListener("click", () => {
+      const explicit = document.documentElement.getAttribute("data-theme");
+      const isDark = explicit ? explicit === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("siteTheme", next); } catch (e) {}
+      syncThemePressed();
+    });
+  }
 
   applyLang();
 })();
