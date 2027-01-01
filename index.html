@@ -85,11 +85,13 @@
     'analytics_storage': 'denied', 'wait_for_update': 500
   });
   (function(){
+    if (typeof window.__tcfapi === 'function') return;
     var KEY='cookieConsent', saved=localStorage.getItem(KEY);
     function apply(g){ gtag('consent','update',{ad_storage:g?'granted':'denied',ad_user_data:g?'granted':'denied',ad_personalization:g?'granted':'denied',analytics_storage:g?'granted':'denied'}); }
     if (saved==='granted') { apply(true); }
     else if (saved!=='denied') {
       document.addEventListener('DOMContentLoaded', function(){
+        if (typeof window.__tcfapi === 'function') return;
         var b=document.createElement('div');
         b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#242220;color:#F6F4EF;padding:14px 18px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3E3A35;box-shadow:0 -2px 12px rgba(0,0,0,.25);';
         b.innerHTML='<span style="flex:1;min-width:240px;">本站使用 Cookie 用于统计访问与展示广告 · This site uses cookies for analytics and ads · Diese Website nutzt Cookies für Statistik und Werbung</span><span style="display:flex;gap:8px;flex-shrink:0;"><button id="cc-reject" style="background:transparent;border:1px solid #8B8378;color:#F6F4EF;padding:8px 14px;border-radius:6px;cursor:pointer;">仅必要 · Essential only · Nur essenziell</button><button id="cc-accept" style="background:#C6A154;border:none;color:#171512;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">接受 · Accept · Akzeptieren</button></span>';
@@ -242,6 +244,18 @@
       </div>
     </section>
 
+    <section class="explain-section" aria-label="Alpine weather, boat and hiking safety notes">
+      <h2>Seasonal Lake Cruises, Mountain Railways &amp; Weather Safety</h2>
+      <p><strong>Seasonal timetables &amp; maintenance windows:</strong> Lake Brienz, Lake Thun, and Lake Lucerne run fuller passenger boat schedules from late spring through early autumn (typically April to October), with reduced winter departures or maintenance pauses on specific piers and funiculars. Before traveling, confirm live boat and train departures on <a href="https://www.sbb.ch" target="_blank" rel="noopener">SBB</a> and the regional lake navigation operator (e.g., BLS Schifffahrt or SGV).</p>
+      <p><strong>Trail markings &amp; gear layering:</strong> Official Swiss hiking routes follow standardized color markers: <em>yellow</em> for easy valley and lakeside walks, <em>white-red-white</em> for mountain hiking trails requiring sturdy footwear and sure footing, and <em>white-blue-white</em> for alpine routes. Weather at higher elevations changes quickly, so pack a wind- and rain-resistant shell, sun protection, and layered clothing even on warm valley mornings.</p>
+      <p><strong>Official forecasts:</strong> This planner combines public Open-Meteo weather data and transit endpoints as a planning aid. Before setting out on any lakeside or alpine route, double-check warnings, visibility, and thunderstorm risk with <a href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">MeteoSwiss</a>.</p>
+      <h2>湖船季节班次、徒步分级与天气安全提示</h2>
+      <p><strong>季节性时刻与检修期：</strong> 布里恩茨湖、图恩湖与卢塞恩湖在每年春末至秋初（通常为 4 月至 10 月）航班最密集；冬季部分码头与山地缆车会缩减班次或进入例行检修。出行前请务必在 <a href="https://www.sbb.ch" target="_blank" rel="noopener">SBB</a> 及对应湖船公司官网核对当日实发时刻。</p>
+      <p><strong>瑞士步道官方分级：</strong> <strong>黄色</strong>为平缓的湖滨与山谷步道；<strong>白-红-白</strong>为山地徒步路线，建议穿着防滑徒步鞋并留意体能；<strong>白-蓝-白</strong>为高山级路线，需具备相应经验与装备。山区天气变化快，即使出发时山脚晴朗，也建议随身携带防风防雨外套与防晒用品。</p>
+      <h2>Saisonfahrplan, Wanderwegkategorien &amp; Sicherheit</h2>
+      <p>Auf dem Brienzer-, Thuner- und Vierwaldstättersee gilt zwischen Frühling und Herbst ein dichterer Schiffs- und Bergbahnfahrplan, während im Winter einzelne Stationen eingeschränkt bedient werden oder Revisionspausen einlegen. Offizielle Schweizer Wanderwege unterscheiden gelbe Wanderwege, weiss-rot-weisse Bergwanderwege und weiss-blau-weisse Alpinwanderwege. Prüfen Sie aktuelle Warnungen und Fahrpläne vor jeder Tour auf <a href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">MeteoSchweiz</a> und <a href="https://www.sbb.ch" target="_blank" rel="noopener">sbb.ch</a>.</p>
+    </section>
+
     <footer class="disclaimer">
       <p data-i18n="disclaimer">天气与船班数据实时抓取自公开接口，仅供行程规划参考；实际出行请以 SBB/船公司官方时刻表与现场天气为准。</p>
       <nav class="footer-links">
@@ -250,6 +264,7 @@
         <a href="https://junpingkoch-web.github.io/contact.html" target="_blank" rel="noopener">Contact · 联系</a>
         <a href="https://junpingkoch-web.github.io/privacy.html" target="_blank" rel="noopener">Privacy · 隐私</a>
         <a href="https://junpingkoch-web.github.io/terms.html" target="_blank" rel="noopener">Terms · 条款</a>
+        <a href="https://junpingkoch-web.github.io/impressum.html" target="_blank" rel="noopener">Impressum · 法律声明</a>
       </nav>
     </footer>
   </div>
